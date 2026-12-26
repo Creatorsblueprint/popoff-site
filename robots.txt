@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://popoff.ae/sitemap.xml
