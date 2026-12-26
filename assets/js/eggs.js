@@ -69,6 +69,10 @@
 		}
 	});
 
+	// Other scripts can use the same message and shower.
+	document.addEventListener('popoff:say', (event) => say(event.detail, 2600));
+	document.addEventListener('popoff:shower', shower);
+
 	let typed = '';
 	document.addEventListener('keydown', (event) => {
 		if (event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey) return;

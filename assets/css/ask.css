@@ -1,0 +1,100 @@
+/*
+ * Anonymous question page. Builds on base.css and home-e.css (nav, footer, stars).
+ * The photos sit in the dark. assets/js/ask.js sets --lx and --ly so a light follows the pointer over them.
+ */
+.pk { --night: #0d0716; --panel: rgb(20 8 26 / 0.66); background: var(--night); color: var(--cream); }
+.pk::before {
+	background:
+		radial-gradient(60vmax 50vmax at 90% 0%, #14257a, transparent 70%),
+		radial-gradient(60vmax 50vmax at 0% 60%, #5a0a2c, transparent 70%),
+		radial-gradient(50vmax 45vmax at 90% 100%, #3a1259, transparent 70%),
+		var(--night);
+	transition: opacity 0.5s;
+}
+.pk .button { --button-bg: var(--pink); --button-ink: var(--ink); --button-bg-hover: var(--cream); --button-ink-hover: var(--ink); --button-focus: var(--cream); }
+.pk-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.pk .nav__home { padding-block: 0.35rem; }
+.pk .pe-nav { --glass: rgb(20 8 26 / 0.72); --rim: inset 0 1px 1px rgb(255 255 255 / 0.4), 0 12px 32px -12px #000; --menu-bg: #2b0f3a; border-color: rgb(255 255 255 / 0.2); color: var(--cream); }
+
+/* Photos in the dark */
+.pk-photo { position: relative; overflow: hidden; overflow: clip; border-radius: var(--round); }
+.pk-photo img { width: 100%; height: 100%; object-fit: cover; }
+.pk-photo::after {
+	content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; transition: opacity 0.5s;
+	background: radial-gradient(circle clamp(11rem, 22vw, 22rem) at var(--lx, 72%) var(--ly, 46%), rgb(13 7 22 / 0), rgb(13 7 22 / 0.3) 55%, rgb(13 7 22 / 0.74));
+}
+.pk.is-lit .pk-photo::after { opacity: 0; }
+.pk-star { position: absolute; z-index: 1; width: clamp(2rem, 3.4vw, 3.25rem); padding: 0.25rem; overflow: visible; color: var(--pink); }
+.pk-star--1 { top: 24%; left: 56%; rotate: -14deg; }
+.pk-star--2 { top: 62%; right: 4%; color: var(--cream); rotate: 18deg; }
+.pk-star--3 { right: 12%; bottom: 9%; rotate: 8deg; }
+.pk-star--4 { top: 12%; left: 10%; color: var(--cream); rotate: -10deg; }
+.pk-star--5 { right: 9%; bottom: 9%; rotate: 16deg; }
+
+.pk-stage { position: relative; display: grid; overflow: hidden; overflow: clip; border-radius: var(--round); background: #0a0a2a; }
+.pk-stage__photo { height: 78vw; max-height: 34rem; border-radius: 0; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.pk-stage__photo img { object-position: 62% 50%; }
+.pk-stage__body { position: relative; z-index: 3; margin-top: -2.5rem; padding: 0 var(--gap) var(--gap); }
+.pk-stage__title { padding-left: 0.1em; font-size: clamp(3.25rem, 15vw, 6rem); text-shadow: -0.045em 0 #c2446f, -0.09em 0 #5a1547; }
+.pk-stage__text { margin: var(--s-s) 0 var(--s-m); padding-inline: 0.5rem; font-size: var(--t-lead); }
+
+/* A star on a cord switches the lights */
+.pk-lamp { position: absolute; z-index: 4; top: 0; right: clamp(1rem, 4vw, 3.5rem); width: 3.5rem; height: 10.5rem; padding: 0; border: 0; background: linear-gradient(var(--cream), var(--cream)) 50% 0 / 2px 7.4rem no-repeat; color: var(--pink); cursor: pointer; transform-origin: 50% 0; transition: translate 0.2s; }
+.pk-lamp__star { position: absolute; bottom: 0; left: 0; width: 100%; filter: drop-shadow(0 0 0.7rem rgb(255 133 172 / 0.8)); }
+.pk-lamp:hover { translate: 0 0.4rem; }
+.pk-lamp:active { translate: 0 1.1rem; }
+.pk-lamp:focus-visible { outline-color: var(--cream); outline-offset: -2px; }
+@media (prefers-reduced-motion: no-preference) {
+	.pk-lamp { animation: pk-sway 4s ease-in-out infinite alternate; }
+}
+@keyframes pk-sway { from { rotate: -2.5deg; } to { rotate: 2.5deg; } }
+
+.pk-form { display: grid; gap: 0.6rem; padding: clamp(1.1rem, 2vw, 1.75rem); border: 1px solid rgb(255 255 255 / 0.22); border-radius: calc(var(--round) - 0.5rem); background: var(--panel); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.4), 0 24px 48px -24px #000; -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); }
+.pk-form[hidden] { display: none; }
+.pk-form__label { font-weight: 700; }
+.pk-form__field { width: 100%; padding: 0.8rem 1rem; border: 1px solid rgb(255 255 255 / 0.5); border-radius: 1rem; background: rgb(255 255 255 / 0.1); color: var(--cream); font: inherit; resize: vertical; }
+.pk-form__field:focus-visible { outline: 3px solid var(--pink); outline-offset: 1px; }
+.pk-form__ideas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+.pk-form__ideas p { flex-basis: 100%; font-size: var(--t-small); }
+.pk-form__idea { min-height: 44px; padding: 0.5em 1em; border: 1px solid var(--pink); border-radius: 99px; background: none; color: var(--cream); font: 600 var(--t-small)/1.25 var(--wp--preset--font-family--inter); text-align: left; cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+.pk-form__idea:hover { background: var(--pink); color: var(--ink); }
+.pk-form__hint { color: #e9d5e2; font-size: var(--t-small); line-height: 1.4; }
+.pk-form__trap { position: absolute; left: -999rem; }
+.pk-form__send { margin-top: 0.4rem; border: 0; font: 700 1.125rem/1.2 var(--wp--preset--font-family--inter); cursor: pointer; }
+.pk-form__send[disabled] { opacity: 0.6; cursor: progress; }
+.pk-form__error { font-weight: 600; color: #ffd0de; }
+.pk-form__error:empty { display: none; }
+.pk-sent { justify-items: start; gap: 1rem; }
+.pk-sent:focus { outline: none; }
+.pk-sent .button { border: 0; font: 600 1rem/1.2 var(--wp--preset--font-family--inter); cursor: pointer; }
+.pk-sent__title { color: var(--pink); font-size: var(--t-heading); }
+
+.pk-call { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.pk-call__photo { aspect-ratio: 1; --lx: 50%; --ly: 40%; }
+.pk-call__photo img { object-position: 50% 20%; }
+.pk-call__body { grid-row: 1; grid-column: 1 / -1; display: grid; align-content: center; justify-items: start; gap: var(--s-s); padding: var(--s-m) var(--pad); border-radius: var(--round); background: radial-gradient(24rem 18rem at 100% 0%, #ff5f93, transparent 72%), var(--pink); color: var(--ink); }
+.pk-call__body .button { --button-bg: var(--burgundy); --button-ink: var(--cream); --button-bg-hover: var(--plum); --button-ink-hover: var(--cream); --button-focus: var(--ink); }
+.pk-call__title { color: var(--burgundy); font-size: var(--t-heading); }
+.pk-call__links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; font-weight: 700; }
+.pk-call__links a { padding-block: 0.6em; }
+@media (min-width: 768px) {
+	.pk-call { grid-template-columns: 1fr 1.25fr 1fr; }
+	.pk-call__photo { aspect-ratio: auto; height: 100%; min-height: 22rem; }
+	.pk-call__photo img { position: absolute; inset: 0; }
+	.pk-call__body { grid-row: auto; grid-column: auto; }
+}
+@media (min-width: 900px) {
+	.pk-stage { min-height: min(56rem, calc(100vh - 2 * var(--gap))); align-items: center; }
+	.pk-star--2 { top: 30%; }
+	.pk-stage__photo { position: absolute; inset: 0 0 0 14%; height: auto; max-height: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%); }
+	.pk-stage__photo img { object-position: 60% 50%; }
+	.pk-stage__body { width: min(46%, 36rem); margin: 0; padding: 6rem 0 var(--s-m) var(--pad); }
+	.pk-stage__title { font-size: clamp(3.75rem, 6.4vw, 6.5rem); }
+	.pk-stage__text { margin-bottom: var(--s-s); padding: 0; }
+}
+@media (prefers-reduced-transparency: reduce) {
+	.pk { --panel: #1c0d26; }
+	.pk .pe-nav { --glass: #1c0d26; }
+	.pk-form { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
